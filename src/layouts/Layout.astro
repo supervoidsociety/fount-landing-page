@@ -1,23 +1,69 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Fount Software | Web, Android, Hosting, Security & IoT Studio',
+	description = 'Fount Software is an independent engineering studio building web development, Android apps, managed hosting, penetration testing, and Internet of Things systems.',
+} = Astro.props;
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfessionalService',
+	name: 'Fount Software',
+	description,
+	telephone: '+62-895-6101-20719',
+	areaServed: 'Worldwide',
+	hasOfferCatalog: {
+		'@type': 'OfferCatalog',
+		name: 'Engineering Services',
+		itemListElement: [
+			{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Web Development' } },
+			{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Android App Development' } },
+			{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Managed Hosting' } },
+			{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Penetration Testing' } },
+			{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Internet of Things (IoT)' } },
+		],
+	},
+	contactPoint: {
+		'@type': 'ContactPoint',
+		telephone: '+62-895-6101-20719',
+		contactType: 'sales',
+		availableLanguage: ['English', 'Indonesian'],
+	},
+};
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content={description} />
+		<meta name="robots" content="index, follow" />
+		<meta name="theme-color" content="#FFFFFF" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Fount Software" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300..700&display=swap"
+			rel="stylesheet"
+		/>
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+		<title>{title}</title>
 	</head>
-	<body>
+	<body class="bg-canvas text-ink antialiased selection:bg-ink selection:text-canvas">
 		<slot />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

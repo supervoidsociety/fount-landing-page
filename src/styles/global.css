@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+	--color-canvas: #ffffff;
+	--color-ink: #000000;
+	--color-ink-body: #262626;
+	--color-ink-quiet: #666666;
+
+	--color-figma-blue: #0d99ff;
+	--color-figma-green: #0acf83;
+	--color-figma-yellow: #ffcd29;
+	--color-figma-coral: #f24e1e;
+	--color-figma-purple: #a259ff;
+
+	--font-grotesk: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+	--font-condensed: "Big Shoulders Display", Impact, ui-sans-serif, sans-serif;
+	--font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+	html {
+		background-color: #ffffff;
+		color: #000000;
+		overflow-x: clip;
+	}
+
+	body {
+		margin: 0;
+		width: 100%;
+		min-height: 100vh;
+		background-color: #ffffff;
+		color: #000000;
+		font-family: var(--font-grotesk);
+		overflow-x: clip;
+	}
+}
+
+.split-kinetic {
+	font-kerning: none;
+	text-rendering: optimizeSpeed;
+}
+
+.perspective-stage {
+	perspective: 1400px;
+}
+
+.whatsapp-link {
+	text-decoration: none;
+	color: #000000;
+}
+
+.whatsapp-link:focus-visible {
+	outline: 2px solid #000000;
+	outline-offset: 8px;
+}
+
+.figma-hl {
+	display: inline;
+	padding: 0.04em 0.24em;
+	background-repeat: no-repeat;
+	background-position: 0% 50%;
+	background-size: 100% 100%;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+.figma-hl-blue {
+	background-image: linear-gradient(90deg, #0d99ff, #0d99ff);
+	color: #ffffff;
+}
+
+.figma-hl-green {
+	background-image: linear-gradient(90deg, #0acf83, #0acf83);
+	color: #000000;
+}
+
+.figma-hl-yellow {
+	background-image: linear-gradient(90deg, #ffcd29, #ffcd29);
+	color: #000000;
+}
+
+.figma-hl-coral {
+	background-image: linear-gradient(90deg, #f24e1e, #f24e1e);
+	color: #ffffff;
+}
+
+.figma-hl-purple {
+	background-image: linear-gradient(90deg, #a259ff, #a259ff);
+	color: #ffffff;
+}
