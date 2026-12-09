@@ -80,6 +80,7 @@ export default function FountCanvas() {
           containerRef,
         );
 
+        ScrollTrigger.sort();
         ScrollTrigger.refresh();
       };
 

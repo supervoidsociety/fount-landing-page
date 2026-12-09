@@ -15,8 +15,10 @@ export function initServicesMotion({ container, isDesktopStage, splits }: Motion
       ease: "none",
       scrollTrigger: {
         trigger: ".horizontal-pin-wrap",
+        start: "top top",
         pin: true,
-        scrub: 1,
+        anticipatePin: 1,
+        scrub: 0.5,
         end: () => `+=${getScrollAmount()}`,
         invalidateOnRefresh: true,
       },
@@ -133,13 +135,21 @@ export function initServicesMotion({ container, isDesktopStage, splits }: Motion
   };
 
   // PANEL 1: WEB DEVELOPMENT
+  // Panel 1 arrives vertically after Hero unpins (before horizontal scroll begins),
+  // so it must trigger vertically rather than via containerAnimation to avoid clipping/jumping.
   const webSplit = SplitText.create(".svc-web-split", {
     type: "chars",
   });
   splits.push(webSplit);
 
   const webEntrance = gsap.timeline({
-    scrollTrigger: makeTrigger(".panel-web", "left 88%"),
+    scrollTrigger: {
+      trigger: ".horizontal-pin-wrap",
+      start: "top 75%",
+      end: "bottom 15%",
+      toggleActions: "restart none restart none",
+      fastScrollEnd: true,
+    },
   });
   webEntrance.from(
     webSplit.chars,
@@ -148,13 +158,13 @@ export function initServicesMotion({ container, isDesktopStage, splits }: Motion
       rotationY: -75,
       scaleY: 1.25,
       autoAlpha: 0,
-      duration: 0.95,
+      duration: 0.9,
       ease: "power4.out",
-      stagger: 0.028,
+      stagger: 0.026,
     },
     0,
   );
-  addPanelExtras(webEntrance, ".panel-web", 0.4);
+  addPanelExtras(webEntrance, ".panel-web", 0.35);
 
   gsap.fromTo(
     ".svc-web-weight",
@@ -162,7 +172,12 @@ export function initServicesMotion({ container, isDesktopStage, splits }: Motion
     {
       fontVariationSettings: "'wght' 900",
       ease: "none",
-      scrollTrigger: makeScrubTrigger(".panel-web"),
+      scrollTrigger: {
+        trigger: ".horizontal-pin-wrap",
+        start: "top bottom",
+        end: "top top",
+        scrub: true,
+      },
     },
   );
 

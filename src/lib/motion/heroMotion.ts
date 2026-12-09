@@ -227,9 +227,10 @@ export function initHeroMotion({ isDesktopStage, m, splits }: MotionContext) {
       scrollTrigger: {
         trigger: ".hero-stage",
         start: "top top",
-        end: "+=110%",
+        end: "+=85%",
         pin: true,
-        scrub: 1,
+        anticipatePin: 1,
+        scrub: 0.4,
         invalidateOnRefresh: true,
       },
     });
@@ -241,6 +242,7 @@ export function initHeroMotion({ isDesktopStage, m, splits }: MotionContext) {
           scale: 11,
           transformOrigin: "48% 36%",
           autoAlpha: 0,
+          duration: 0.8,
           ease: "power2.in",
         },
         0,
@@ -264,6 +266,8 @@ export function initHeroMotion({ isDesktopStage, m, splits }: MotionContext) {
           ease: "none",
         },
         0,
-      );
+      )
+      // Brief settled hold at the end of the pin so Hero exits cleanly before Services arrives
+      .to({}, { duration: 0.2 }, 0.8);
   }
 }
