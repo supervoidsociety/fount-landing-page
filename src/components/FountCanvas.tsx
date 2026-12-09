@@ -32,12 +32,13 @@ export default function FountCanvas() {
 
         mm.add(
           {
+            isDesktopStage: "(min-width: 1024px) and (min-height: 640px)",
             isDesktop: "(min-width: 768px)",
             isMobile: "(max-width: 767px)",
             reduceMotion: "(prefers-reduced-motion: reduce)",
           },
           (context) => {
-            const { isDesktop = false, reduceMotion = false } = context.conditions ?? {};
+            const { isDesktop = false, isDesktopStage = false, reduceMotion = false } = context.conditions ?? {};
             const splits: SplitText[] = [];
             const cleanupFns: Array<() => void> = [];
 
@@ -46,7 +47,8 @@ export default function FountCanvas() {
             const motionCtx: MotionContext = {
               container,
               isDesktop,
-              m: isDesktop ? 1 : 0.55,
+              isDesktopStage,
+              m: isDesktopStage ? 1 : isDesktop ? 0.75 : 0.55,
               splits,
               cleanupFns,
             };
@@ -58,6 +60,17 @@ export default function FountCanvas() {
             initProjectsMotion(motionCtx);
             initFaqMotion(motionCtx);
             initWhatsAppMotion(motionCtx);
+
+            let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+            const handleResize = () => {
+              if (resizeTimer) clearTimeout(resizeTimer);
+              resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 160);
+            };
+            window.addEventListener("resize", handleResize, { passive: true });
+            cleanupFns.push(() => {
+              if (resizeTimer) clearTimeout(resizeTimer);
+              window.removeEventListener("resize", handleResize);
+            });
 
             return () => {
               splits.forEach((s) => s.revert());

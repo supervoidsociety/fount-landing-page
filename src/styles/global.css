@@ -158,3 +158,37 @@
   outline: 2px solid #ffffff;
   outline-offset: 4px;
 }
+
+/* Prevent italic serif overhang & descender clipping */
+.italic-safe {
+  padding-right: 0.08em;
+  padding-bottom: 0.06em;
+}
+
+/* Services horizontal stage: vertical flow by default, horizontal pinned stage only when viewport is wide & tall enough */
+.services-track {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.service-panel {
+  width: 100%;
+  padding-top: clamp(4rem, 10svh, 6.5rem);
+  padding-bottom: clamp(4rem, 10svh, 6.5rem);
+}
+
+@media (min-width: 1024px) and (min-height: 640px) {
+  .services-track {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 600%;
+  }
+
+  .service-panel {
+    width: calc(100% / 6);
+    height: 100svh;
+    padding-top: clamp(2rem, 4.5svh, 3.75rem);
+    padding-bottom: clamp(2rem, 4.5svh, 3.75rem);
+  }
+}

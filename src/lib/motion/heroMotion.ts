@@ -1,18 +1,17 @@
 import { gsap, SplitText } from "../gsap";
 import type { MotionContext } from "./types";
 
-export function initHeroMotion({ isDesktop, m, splits }: MotionContext) {
+export function initHeroMotion({ isDesktopStage, m, splits }: MotionContext) {
   const heroFirst = SplitText.create(".hero-first", {
     type: "chars",
     ignore: ".sr-only",
   });
   const heroSecond = SplitText.create(".hero-second", {
     type: "chars",
-    mask: "chars",
   });
   const heroOpening = SplitText.create(".hero-opening", {
     type: "lines",
-    mask: "lines",
+    autoSplit: true,
   });
   splits.push(heroFirst, heroSecond, heroOpening);
 
@@ -125,9 +124,10 @@ export function initHeroMotion({ isDesktop, m, splits }: MotionContext) {
   heroMaster.from(
     heroSecond.chars,
     {
-      yPercent: 130,
-      rotationX: -85,
-      skewX: -18,
+      yPercent: 90,
+      rotationX: -75,
+      skewX: -14,
+      autoAlpha: 0,
       duration: 0.95,
       ease: "power4.out",
       stagger: { each: 0.038, from: "start" },
@@ -138,7 +138,8 @@ export function initHeroMotion({ isDesktop, m, splits }: MotionContext) {
   heroMaster.from(
     heroOpening.lines,
     {
-      yPercent: 120,
+      y: 28,
+      autoAlpha: 0,
       duration: 0.8,
       ease: "power3.out",
       stagger: 0.09,
@@ -221,7 +222,7 @@ export function initHeroMotion({ isDesktop, m, splits }: MotionContext) {
       "-=0.35",
     );
 
-  if (isDesktop) {
+  if (isDesktopStage) {
     const heroZoomTl = gsap.timeline({
       scrollTrigger: {
         trigger: ".hero-stage",
@@ -229,6 +230,7 @@ export function initHeroMotion({ isDesktop, m, splits }: MotionContext) {
         end: "+=110%",
         pin: true,
         scrub: 1,
+        invalidateOnRefresh: true,
       },
     });
 

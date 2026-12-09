@@ -4,19 +4,16 @@ import type { MotionContext } from "./types";
 export function initFaqMotion({ container, splits }: MotionContext) {
   const titleSplit = SplitText.create(".faq-title-split", {
     type: "chars",
-    mask: "chars",
   });
-  const introSplit = SplitText.create(".faq-intro", {
-    type: "lines",
-    mask: "lines",
-  });
-  splits.push(titleSplit, introSplit);
+  splits.push(titleSplit);
 
   const headerTl = gsap.timeline({
     scrollTrigger: {
       trigger: ".faq-stage",
-      start: "top 80%",
-      once: true,
+      start: "top 84%",
+      end: "bottom 12%",
+      toggleActions: "restart none restart none",
+      fastScrollEnd: true,
     },
   });
 
@@ -24,21 +21,23 @@ export function initFaqMotion({ container, splits }: MotionContext) {
     .from(
       titleSplit.chars,
       {
-        yPercent: 118,
-        rotationX: -55,
-        duration: 0.95,
+        yPercent: 80,
+        rotationX: -50,
+        autoAlpha: 0,
+        duration: 0.9,
         ease: "power4.out",
         stagger: 0.024,
       },
       0,
     )
-    .from(
-      introSplit.lines,
+    .fromTo(
+      ".faq-intro",
+      { y: 22, autoAlpha: 0 },
       {
-        yPercent: 120,
+        y: 0,
+        autoAlpha: 1,
         duration: 0.75,
         ease: "power3.out",
-        stagger: 0.08,
       },
       0.28,
     )
@@ -74,7 +73,9 @@ export function initFaqMotion({ container, splits }: MotionContext) {
       scrollTrigger: {
         trigger: item,
         start: "top 88%",
-        once: true,
+        end: "bottom 10%",
+        toggleActions: "restart none restart none",
+        fastScrollEnd: true,
       },
     });
 

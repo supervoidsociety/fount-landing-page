@@ -4,19 +4,16 @@ import type { MotionContext } from "./types";
 export function initFoundersMotion({ container, isDesktop, splits, cleanupFns }: MotionContext) {
   const foundersTitleSplit = SplitText.create(".founders-title-split", {
     type: "chars",
-    mask: "chars",
   });
-  const foundersIntroSplit = SplitText.create(".founders-intro", {
-    type: "lines",
-    mask: "lines",
-  });
-  splits.push(foundersTitleSplit, foundersIntroSplit);
+  splits.push(foundersTitleSplit);
 
   const foundersHeaderTl = gsap.timeline({
     scrollTrigger: {
       trigger: ".founders-stage",
-      start: "top 80%",
-      once: true,
+      start: "top 84%",
+      end: "bottom 12%",
+      toggleActions: "restart none restart none",
+      fastScrollEnd: true,
     },
   });
 
@@ -24,23 +21,25 @@ export function initFoundersMotion({ container, isDesktop, splits, cleanupFns }:
     .from(
       foundersTitleSplit.chars,
       {
-        yPercent: 118,
-        rotationX: -55,
-        duration: 0.95,
+        yPercent: 80,
+        rotationX: -50,
+        autoAlpha: 0,
+        duration: 0.9,
         ease: "power4.out",
         stagger: 0.024,
       },
       0,
     )
-    .from(
-      foundersIntroSplit.lines,
+    .fromTo(
+      ".founders-intro",
+      { y: 24, autoAlpha: 0 },
       {
-        yPercent: 120,
+        y: 0,
+        autoAlpha: 1,
         duration: 0.75,
         ease: "power3.out",
-        stagger: 0.08,
       },
-      0.3,
+      0.28,
     )
     .fromTo(
       ".founders-header-hl",
@@ -69,15 +68,16 @@ export function initFoundersMotion({ container, isDesktop, splits, cleanupFns }:
 
     const nameSplit = SplitText.create(nameEls, {
       type: "chars",
-      mask: "chars",
     });
     splits.push(nameSplit);
 
     const rowTl = gsap.timeline({
       scrollTrigger: {
         trigger: row,
-        start: "top 80%",
-        once: true,
+        start: "top 84%",
+        end: "bottom 12%",
+        toggleActions: "restart none restart none",
+        fastScrollEnd: true,
       },
     });
 
@@ -97,9 +97,10 @@ export function initFoundersMotion({ container, isDesktop, splits, cleanupFns }:
     rowTl.from(
       nameSplit.chars,
       {
-        yPercent: 120,
-        rotationY: isReversed ? 65 : -65,
-        duration: 0.95,
+        yPercent: 80,
+        rotationY: isReversed ? 55 : -55,
+        autoAlpha: 0,
+        duration: 0.9,
         ease: "power4.out",
         stagger: {
           each: 0.022,
@@ -123,7 +124,6 @@ export function initFoundersMotion({ container, isDesktop, splits, cleanupFns }:
           autoAlpha: 1,
           duration: 1.05,
           ease: "power4.out",
-          clearProps: "clipPath",
         },
         0.15,
       );

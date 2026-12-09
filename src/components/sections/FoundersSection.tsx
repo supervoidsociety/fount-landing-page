@@ -2,22 +2,22 @@ import { FOUNDERS_CONTENT, FOUNDERS_SECTION } from "../../data/founders";
 
 export function FoundersSection() {
   return (
-    <section className="founders-stage perspective-stage relative w-full border-t border-black/10 px-6 sm:px-10 md:px-[7vw] pt-[14vh] sm:pt-[18vh] pb-[10vh] overflow-hidden bg-canvas">
+    <section className="founders-stage perspective-stage relative w-full border-t border-black/10 px-5 sm:px-10 lg:px-[6vw] pt-[clamp(4.5rem,12svh,9rem)] pb-[clamp(4rem,10svh,7rem)] overflow-x-clip bg-canvas">
       <div className="relative z-10 w-full">
-        <div className="grid grid-cols-1 md:grid-cols-12 items-end gap-6 md:gap-10 mb-14 sm:mb-20">
-          <div className="md:col-span-7">
-            <h2 aria-label={`${FOUNDERS_SECTION.titleFirst} ${FOUNDERS_SECTION.titleSecond}`} className="leading-[0.84] text-ink">
-              <span className="founders-title-split split-kinetic block font-grotesk font-bold uppercase tracking-[-0.04em] text-[clamp(1.75rem,3.8vw,3.5rem)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-6 lg:gap-10 mb-12 sm:mb-18">
+          <div className="lg:col-span-7 min-w-0">
+            <h2 aria-label={`${FOUNDERS_SECTION.titleFirst} ${FOUNDERS_SECTION.titleSecond}`} className="leading-[0.86] text-ink">
+              <span className="founders-title-split split-kinetic block font-grotesk font-bold uppercase tracking-[-0.04em] text-[clamp(1.5rem,3.2vw,3.1rem)]">
                 {FOUNDERS_SECTION.titleFirst}
               </span>
-              <span className="founders-title-split split-kinetic block font-serif italic font-normal tracking-[-0.03em] text-[clamp(4.2rem,13vw,13rem)]">
+              <span className="founders-title-split split-kinetic italic-safe block font-serif italic font-normal tracking-[-0.03em] text-[clamp(3.2rem,9.5vw,10rem)]">
                 {FOUNDERS_SECTION.titleSecond}
               </span>
             </h2>
           </div>
 
-          <div className="md:col-span-5 md:pb-4 md:flex md:justify-end">
-            <p className="founders-intro max-w-md md:text-right font-grotesk font-normal text-[clamp(1.05rem,1.35vw,1.28rem)] leading-[1.65] text-ink-body">
+          <div className="lg:col-span-5 lg:pb-3 lg:flex lg:justify-end">
+            <p className="founders-intro max-w-md lg:text-right font-grotesk font-normal text-[clamp(1rem,1.3vw,1.22rem)] leading-[1.65] text-ink-body">
               Two engineers behind the craft, <span className="founders-header-hl figma-hl figma-hl-yellow font-medium">building software that lasts</span>.
             </p>
           </div>
@@ -27,25 +27,25 @@ export function FoundersSection() {
           {FOUNDERS_CONTENT.map((founder, idx) => {
             const isReversed = idx % 2 === 1;
             return (
-              <article key={founder.id} className="founder-row group relative py-14 sm:py-20 md:py-24">
+              <article key={founder.id} className="founder-row group relative py-12 sm:py-18 lg:py-22">
                 <div aria-hidden="true" className={`founder-rule absolute top-0 left-0 h-px w-full bg-black/15 ${isReversed ? "origin-right" : "origin-left"}`} />
 
-                <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-10 md:gap-12">
-                  <div className={`md:col-span-7 lg:col-span-8 flex flex-col ${isReversed ? "md:order-2 md:items-end md:text-right" : "md:order-1 md:items-start md:text-left"}`}>
-                    <h3 aria-label={founder.name} className="leading-[0.86] text-ink">
-                      <span className="founder-name-split split-kinetic block font-grotesk font-bold tracking-[-0.05em] text-[clamp(2.6rem,6.6vw,6.8rem)]">
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+                  <div className={`lg:col-span-8 min-w-0 flex flex-col ${isReversed ? "lg:order-2 lg:items-end lg:text-right" : "lg:order-1 lg:items-start lg:text-left"}`}>
+                    <h3 aria-label={founder.name} className="leading-[0.88] text-ink max-w-full">
+                      <span className="founder-name-split split-kinetic block font-grotesk font-bold tracking-[-0.05em] text-[clamp(2rem,5.2vw,5.5rem)]">
                         {founder.firstName}
                       </span>
                       <span
-                        className={`founder-name-split split-kinetic block font-serif italic font-normal tracking-[-0.03em] text-[clamp(3rem,7.8vw,8rem)] transition-transform duration-500 ease-out ${
-                          isReversed ? "md:pr-10 md:group-hover:-translate-x-2" : "pl-4 sm:pl-10 group-hover:translate-x-2"
+                        className={`founder-name-split split-kinetic italic-safe block font-serif italic font-normal tracking-[-0.03em] text-[clamp(2.15rem,5.8vw,6.4rem)] transition-transform duration-500 ease-out ${
+                          isReversed ? "lg:pr-8 lg:group-hover:-translate-x-2" : "sm:pl-6 lg:pl-10 group-hover:translate-x-2"
                         }`}
                       >
                         {founder.lastName}
                       </span>
                     </h3>
 
-                    <div className={`mt-8 sm:mt-11 flex flex-wrap items-center gap-x-6 gap-y-4 ${isReversed ? "md:justify-end" : "justify-start"}`}>
+                    <div className={`mt-7 sm:mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 ${isReversed ? "lg:justify-end" : "justify-start"}`}>
                       <span className={`founder-meta founder-role-hl figma-hl ${founder.highlightClass} font-grotesk font-medium text-sm sm:text-base`}>{founder.role}</span>
 
                       <a
@@ -68,8 +68,8 @@ export function FoundersSection() {
                   </div>
 
                   <figure
-                    className={`founder-tilt-stage m-0 md:col-span-5 lg:col-span-4 w-full max-w-[360px] sm:max-w-[390px] ${
-                      isReversed ? "md:order-1 md:justify-self-start" : "md:order-2 md:justify-self-end"
+                    className={`founder-tilt-stage m-0 lg:col-span-4 w-full max-w-[340px] sm:max-w-[360px] ${
+                      isReversed ? "lg:order-1 lg:justify-self-start" : "lg:order-2 lg:justify-self-end"
                     }`}
                   >
                     <div className={`founder-card-tilt will-change-transform ${founder.frameClass === "frame-stele" ? "founder-stele-ring" : ""}`}>

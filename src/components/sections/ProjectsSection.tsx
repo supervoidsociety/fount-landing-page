@@ -79,24 +79,24 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="projects-stage perspective-stage relative w-full px-6 sm:px-10 md:px-[7vw] pt-[14vh] sm:pt-[18vh] pb-[14vh] sm:pb-[18vh] overflow-x-clip bg-ink text-canvas"
+      className="projects-stage perspective-stage relative w-full px-5 sm:px-10 lg:px-[6vw] pt-[clamp(4.5rem,12svh,9rem)] pb-[clamp(4.5rem,12svh,9rem)] overflow-x-clip bg-ink text-canvas"
     >
       <div className="relative z-10 w-full">
         {/* Section Header */}
-        <div className="projects-header grid grid-cols-1 md:grid-cols-12 items-end gap-6 md:gap-10 mb-14 sm:mb-20">
-          <div className="md:col-span-7">
-            <h2 aria-label={`${PROJECTS_SECTION.titleFirst} ${PROJECTS_SECTION.titleSecond}`} className="leading-[0.82] text-canvas">
-              <span className="projects-title-first split-kinetic block font-grotesk font-bold uppercase tracking-[-0.04em] text-[clamp(1.65rem,3.4vw,3.1rem)] text-canvas/85 mb-2">
+        <div className="projects-header grid grid-cols-1 lg:grid-cols-12 items-end gap-6 lg:gap-10 mb-12 sm:mb-18">
+          <div className="lg:col-span-7 min-w-0">
+            <h2 aria-label={`${PROJECTS_SECTION.titleFirst} ${PROJECTS_SECTION.titleSecond}`} className="leading-[0.84] text-canvas">
+              <span className="projects-title-first split-kinetic block font-grotesk font-bold uppercase tracking-[-0.04em] text-[clamp(1.45rem,3vw,2.85rem)] text-canvas/85 mb-2">
                 {PROJECTS_SECTION.titleFirst}
               </span>
-              <span className="projects-title-weight projects-title-second split-kinetic block font-condensed font-black uppercase tracking-[-0.01em] text-[clamp(4.6rem,14.5vw,15rem)] will-change-transform">
+              <span className="projects-title-weight projects-title-second split-kinetic block font-condensed font-black uppercase tracking-[-0.01em] text-[clamp(3.6rem,11vw,12.5rem)] will-change-transform">
                 {PROJECTS_SECTION.titleSecond}
               </span>
             </h2>
           </div>
 
-          <div className="md:col-span-5 md:pb-3 md:flex md:justify-end">
-            <p className="projects-intro max-w-md md:text-right font-grotesk font-normal text-[clamp(1.05rem,1.35vw,1.28rem)] leading-[1.65] text-[#D4D4D4]">
+          <div className="lg:col-span-5 lg:pb-3 lg:flex lg:justify-end">
+            <p className="projects-intro max-w-md lg:text-right font-grotesk font-normal text-[clamp(1rem,1.3vw,1.22rem)] leading-[1.65] text-[#D4D4D4]">
               {PROJECTS_SECTION.introPrefix} <span className="projects-header-hl figma-hl figma-hl-coral font-medium">{PROJECTS_SECTION.introHighlight}</span>
               {PROJECTS_SECTION.introSuffix}
             </p>
@@ -168,7 +168,7 @@ export function ProjectsSection() {
                         type="button"
                         onClick={() => setLightboxProject(project)}
                         aria-label={`Inspect ${project.name} screenshot`}
-                        className="project-phone-bezel project-row-btn block w-[195px] sm:w-[215px] aspect-[780/1800] rounded-[1.6rem] border border-white/25 bg-[#070707] p-1.5 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.85)] cursor-zoom-in will-change-transform"
+                        className="project-phone-bezel project-row-btn block w-[170px] sm:w-[195px] aspect-[780/1800] rounded-[1.6rem] border border-white/25 bg-[#070707] p-1.5 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.85)] cursor-zoom-in will-change-transform"
                       >
                         <img
                           src={project.image}
@@ -234,7 +234,7 @@ export function ProjectsSection() {
           onClick={() => setLightboxProject(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-8 backdrop-blur-xs"
         >
-          <div onClick={(e) => e.stopPropagation()} className="relative max-w-6xl w-full max-h-[92vh] flex flex-col gap-4 border border-white/20 bg-[#080808] p-4 sm:p-6">
+          <div onClick={(e) => e.stopPropagation()} className="relative max-w-6xl w-full max-h-[92svh] overflow-y-auto flex flex-col gap-4 border border-white/20 bg-[#080808] p-4 sm:p-6">
             <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-3">
               <h3 className="font-grotesk font-semibold text-lg sm:text-xl text-canvas">{lightboxProject.name}</h3>
               <button

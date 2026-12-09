@@ -68,19 +68,21 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="faq-stage perspective-stage relative w-full px-6 sm:px-10 md:px-[7vw] pt-[14vh] sm:pt-[18vh] pb-[14vh] sm:pb-[18vh] overflow-x-clip bg-canvas text-ink"
+      className="faq-stage perspective-stage relative w-full px-5 sm:px-10 lg:px-[6vw] pt-[clamp(4.5rem,12svh,9rem)] pb-[clamp(4.5rem,12svh,9rem)] overflow-x-clip bg-canvas text-ink"
     >
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-12 lg:gap-16 items-start">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Sticky Editorial Header */}
-        <div className="md:col-span-5 md:sticky md:top-[14vh] md:self-start">
-          <h2 aria-label={`${FAQ_SECTION.titleFirst} ${FAQ_SECTION.titleSecond}`} className="leading-[0.84] text-ink">
-            <span className="faq-title-split split-kinetic block font-grotesk font-bold uppercase tracking-[-0.04em] text-[clamp(1.6rem,3.1vw,2.75rem)]">
+        <div className="lg:col-span-5 lg:sticky lg:top-[12svh] lg:self-start min-w-0">
+          <h2 aria-label={`${FAQ_SECTION.titleFirst} ${FAQ_SECTION.titleSecond}`} className="leading-[0.86] text-ink">
+            <span className="faq-title-split split-kinetic block font-grotesk font-bold uppercase tracking-[-0.04em] text-[clamp(1.45rem,2.6vw,2.5rem)]">
               {FAQ_SECTION.titleFirst}
             </span>
-            <span className="faq-title-split split-kinetic block font-serif italic font-normal tracking-[-0.03em] text-[clamp(4rem,10.5vw,10rem)]">{FAQ_SECTION.titleSecond}</span>
+            <span className="faq-title-split split-kinetic italic-safe block font-serif italic font-normal tracking-[-0.03em] text-[clamp(3.2rem,7.5vw,8.2rem)]">
+              {FAQ_SECTION.titleSecond}
+            </span>
           </h2>
 
-          <p className="faq-intro mt-6 sm:mt-8 max-w-md font-grotesk font-normal text-[clamp(1.02rem,1.28vw,1.2rem)] leading-[1.65] text-ink-body">
+          <p className="faq-intro mt-6 sm:mt-8 max-w-md font-grotesk font-normal text-[clamp(1rem,1.25vw,1.18rem)] leading-[1.65] text-ink-body">
             {FAQ_SECTION.introPrefix} <span className="faq-header-hl figma-hl figma-hl-blue font-medium">{FAQ_SECTION.introHighlight}</span>
             {FAQ_SECTION.introSuffix}
           </p>
@@ -100,7 +102,7 @@ export function FaqSection() {
         </div>
 
         {/* Interactive GSAP Accordion */}
-        <div className="md:col-span-7 flex flex-col border-b border-black/15">
+        <div className="lg:col-span-7 flex flex-col border-b border-black/15">
           {FAQ_CONTENT.map((item, idx) => {
             const isOpen = openId === item.id;
             const indexLabel = String(idx + 1).padStart(2, "0");

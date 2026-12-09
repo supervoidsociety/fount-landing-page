@@ -2,13 +2,13 @@ import { SERVICES_CONTENT } from "../../data/services";
 import { gsap, type ScrollTrigger, SplitText } from "../gsap";
 import type { MotionContext } from "./types";
 
-export function initServicesMotion({ container, isDesktop, splits }: MotionContext) {
+export function initServicesMotion({ container, isDesktopStage, splits }: MotionContext) {
   const trackEl = container.querySelector(".horizontal-track") as HTMLElement | null;
 
   let horizontalTween: gsap.core.Tween | undefined;
 
-  if (isDesktop && trackEl) {
-    const getScrollAmount = () => Math.max(0, trackEl.scrollWidth - window.innerWidth);
+  if (isDesktopStage && trackEl) {
+    const getScrollAmount = () => Math.max(0, trackEl.scrollWidth - container.clientWidth);
 
     horizontalTween = gsap.to(trackEl, {
       x: () => -getScrollAmount(),
@@ -23,18 +23,22 @@ export function initServicesMotion({ container, isDesktop, splits }: MotionConte
     });
   }
 
-  const makeTrigger = (selector: string, desktopStart = "left 78%", mobileStart = "top 82%"): ScrollTrigger.Vars =>
+  const makeTrigger = (selector: string, desktopStart = "left 80%", mobileStart = "top 84%"): ScrollTrigger.Vars =>
     horizontalTween
       ? {
           trigger: selector,
           containerAnimation: horizontalTween,
           start: desktopStart,
-          once: true,
+          end: "right 20%",
+          toggleActions: "restart none restart none",
+          fastScrollEnd: true,
         }
       : {
           trigger: selector,
           start: mobileStart,
-          once: true,
+          end: "bottom 14%",
+          toggleActions: "restart none restart none",
+          fastScrollEnd: true,
         };
 
   const makeScrubTrigger = (selector: string): ScrollTrigger.Vars =>
@@ -101,19 +105,14 @@ export function initServicesMotion({ container, isDesktop, splits }: MotionConte
     const bodyEl = panelEl.querySelector(".panel-body") as HTMLElement | null;
     if (!bodyEl) return;
 
-    const lineSplit = SplitText.create(bodyEl, {
-      type: "lines",
-      mask: "lines",
-    });
-    splits.push(lineSplit);
-
-    tl.from(
-      lineSplit.lines,
+    tl.fromTo(
+      bodyEl,
+      { y: 24, autoAlpha: 0 },
       {
-        yPercent: 120,
+        y: 0,
+        autoAlpha: 1,
         duration: 0.75,
         ease: "power3.out",
-        stagger: 0.08,
       },
       at,
     );
@@ -136,7 +135,6 @@ export function initServicesMotion({ container, isDesktop, splits }: MotionConte
   // PANEL 1: WEB DEVELOPMENT
   const webSplit = SplitText.create(".svc-web-split", {
     type: "chars",
-    mask: "chars",
   });
   splits.push(webSplit);
 
@@ -146,9 +144,10 @@ export function initServicesMotion({ container, isDesktop, splits }: MotionConte
   webEntrance.from(
     webSplit.chars,
     {
-      yPercent: 125,
-      rotationY: -80,
-      scaleY: 1.35,
+      yPercent: 85,
+      rotationY: -75,
+      scaleY: 1.25,
+      autoAlpha: 0,
       duration: 0.95,
       ease: "power4.out",
       stagger: 0.028,
@@ -179,9 +178,9 @@ export function initServicesMotion({ container, isDesktop, splits }: MotionConte
   androidEntrance.fromTo(
     androidSplit.chars,
     {
-      y: isDesktop ? -150 : -75,
+      y: isDesktopStage ? -120 : -65,
       scaleX: 0.58,
-      scaleY: 1.6,
+      scaleY: 1.5,
       rotation: () => gsap.utils.random(-32, 32),
       autoAlpha: 0,
     },
@@ -277,7 +276,6 @@ export function initServicesMotion({ container, isDesktop, splits }: MotionConte
   // PANEL 5: INTERNET OF THINGS
   const iotSplit = SplitText.create(".svc-iot-split", {
     type: "chars",
-    mask: "chars",
   });
   splits.push(iotSplit);
 
@@ -287,8 +285,9 @@ export function initServicesMotion({ container, isDesktop, splits }: MotionConte
   iotEntrance.from(
     iotSplit.chars,
     {
-      yPercent: 120,
-      rotationX: -70,
+      yPercent: 85,
+      rotationX: -65,
+      autoAlpha: 0,
       duration: 1.0,
       ease: "power4.out",
       stagger: { each: 0.025, from: "edges" },
@@ -303,7 +302,6 @@ export function initServicesMotion({ container, isDesktop, splits }: MotionConte
   });
   const mlLine2Split = SplitText.create(".svc-ml-line-2", {
     type: "chars",
-    mask: "chars",
   });
   splits.push(mlLine1Split, mlLine2Split);
 
@@ -315,7 +313,7 @@ export function initServicesMotion({ container, isDesktop, splits }: MotionConte
     .fromTo(
       mlLine1Split.chars,
       {
-        y: isDesktop ? 90 : 45,
+        y: isDesktopStage ? 80 : 40,
         scale: 0.65,
         rotationX: -85,
         autoAlpha: 0,
@@ -334,9 +332,10 @@ export function initServicesMotion({ container, isDesktop, splits }: MotionConte
     .from(
       mlLine2Split.chars,
       {
-        yPercent: 125,
-        skewX: -18,
-        rotationY: 65,
+        yPercent: 90,
+        skewX: -14,
+        rotationY: 60,
+        autoAlpha: 0,
         duration: 0.95,
         ease: "power4.out",
         stagger: { each: 0.03, from: "end" },

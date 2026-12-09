@@ -1,28 +1,29 @@
 import { STUDIO } from "../../data/studio";
-import { gsap, SplitText } from "../gsap";
+import { gsap } from "../gsap";
 import type { MotionContext } from "./types";
 
-export function initWhatsAppMotion({ splits }: MotionContext) {
-  const waPrompt = SplitText.create(".wa-prompt", {
-    type: "lines",
-    mask: "lines",
-  });
-  splits.push(waPrompt);
-
+export function initWhatsAppMotion(_ctx: MotionContext) {
   const waTl = gsap.timeline({
     scrollTrigger: {
       trigger: ".wa-stage",
-      start: "top 80%",
-      once: true,
+      start: "top 84%",
+      end: "bottom 10%",
+      toggleActions: "restart none restart none",
+      fastScrollEnd: true,
     },
   });
 
   waTl
-    .from(waPrompt.lines, {
-      yPercent: 115,
-      duration: 0.8,
-      ease: "power3.out",
-    })
+    .fromTo(
+      ".wa-prompt",
+      { y: 24, autoAlpha: 0 },
+      {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.78,
+        ease: "power3.out",
+      },
+    )
     .fromTo(
       ".wa-stage .figma-hl",
       { backgroundSize: "0% 100%" },

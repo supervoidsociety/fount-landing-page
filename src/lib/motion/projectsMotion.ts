@@ -7,23 +7,19 @@ export function initProjectsMotion({ container, isDesktop, splits }: MotionConte
   // =========================================================
   const titleFirstSplit = SplitText.create(".projects-title-first", {
     type: "chars",
-    mask: "chars",
   });
   const titleSecondSplit = SplitText.create(".projects-title-second", {
     type: "chars",
-    mask: "chars",
   });
-  const introSplit = SplitText.create(".projects-intro", {
-    type: "lines",
-    mask: "lines",
-  });
-  splits.push(titleFirstSplit, titleSecondSplit, introSplit);
+  splits.push(titleFirstSplit, titleSecondSplit);
 
   const headerTl = gsap.timeline({
     scrollTrigger: {
-      trigger: ".projects-stage",
-      start: "top 80%",
-      once: true,
+      trigger: ".projects-header",
+      start: "top 85%",
+      end: "bottom 12%",
+      toggleActions: "restart none restart none",
+      fastScrollEnd: true,
     },
   });
 
@@ -31,9 +27,10 @@ export function initProjectsMotion({ container, isDesktop, splits }: MotionConte
     .from(
       titleFirstSplit.chars,
       {
-        yPercent: 120,
-        skewX: -22,
-        rotationX: -75,
+        yPercent: 85,
+        skewX: -18,
+        rotationX: -65,
+        autoAlpha: 0,
         duration: 0.85,
         ease: "power4.out",
         stagger: 0.025,
@@ -43,23 +40,25 @@ export function initProjectsMotion({ container, isDesktop, splits }: MotionConte
     .from(
       titleSecondSplit.chars,
       {
-        yPercent: 130,
-        rotationX: -95,
-        scaleY: 1.4,
+        yPercent: 95,
+        rotationX: -85,
+        scaleY: 1.3,
+        autoAlpha: 0,
         transformOrigin: "50% 50% -40px",
-        duration: 1.05,
+        duration: 1.0,
         ease: "power4.out",
         stagger: { each: 0.035, from: "center" },
       },
       0.12,
     )
-    .from(
-      introSplit.lines,
+    .fromTo(
+      ".projects-intro",
+      { y: 24, autoAlpha: 0 },
       {
-        yPercent: 120,
+        y: 0,
+        autoAlpha: 1,
         duration: 0.78,
         ease: "power3.out",
-        stagger: 0.08,
       },
       0.35,
     )
@@ -129,8 +128,10 @@ export function initProjectsMotion({ container, isDesktop, splits }: MotionConte
     const cardTl = gsap.timeline({
       scrollTrigger: {
         trigger: card,
-        start: isLead ? "top 82%" : "top 86%",
-        once: true,
+        start: isLead ? "top 84%" : "top 88%",
+        end: "bottom 10%",
+        toggleActions: "restart none restart none",
+        fastScrollEnd: true,
       },
     });
 
@@ -161,46 +162,24 @@ export function initProjectsMotion({ container, isDesktop, splits }: MotionConte
       );
     }
 
-    // Beat 2: Media dramatic shutter curtain or 3D phone pop-in
+    // Beat 2: Media dramatic shutter curtain or clean portrait reveal
     if (isPortrait && phoneBezel) {
       cardTl.fromTo(
         phoneBezel,
         {
-          y: isDesktop ? 80 : 45,
-          rotationX: 28,
-          rotationY: -22,
-          scale: 0.84,
+          y: isDesktop ? 48 : 30,
+          scale: 0.94,
           autoAlpha: 0,
         },
         {
           y: 0,
-          rotationX: 0,
-          rotationY: 0,
           scale: 1,
           autoAlpha: 1,
-          duration: 1.15,
-          ease: "expo.out",
+          duration: 0.95,
+          ease: "power3.out",
         },
         0.08,
       );
-
-      if (isDesktop) {
-        gsap.fromTo(
-          phoneBezel,
-          { yPercent: 6, rotationY: -6 },
-          {
-            yPercent: -6,
-            rotationY: 6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: card,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          },
-        );
-      }
     } else if (mediaMask) {
       // Alternate directional cinema shutters across the grid
       const startClip = isLead ? "inset(100% 0% 0% 0%)" : idx % 3 === 0 ? "inset(0% 100% 0% 0%)" : idx % 3 === 1 ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 0% 100%)";
@@ -218,7 +197,6 @@ export function initProjectsMotion({ container, isDesktop, splits }: MotionConte
           autoAlpha: 1,
           duration: isLead ? 1.1 : 0.95,
           ease: "expo.out",
-          clearProps: "clipPath",
         },
         0.08,
       );
@@ -241,16 +219,16 @@ export function initProjectsMotion({ container, isDesktop, splits }: MotionConte
     if (titleEl) {
       const titleSplit = SplitText.create(titleEl, {
         type: "chars",
-        mask: "chars",
       });
       splits.push(titleSplit);
 
       cardTl.from(
         titleSplit.chars,
         {
-          yPercent: 120,
-          rotationY: isRightCol ? 60 : -60,
-          duration: 0.85,
+          yPercent: 80,
+          rotationY: isRightCol ? 50 : -50,
+          autoAlpha: 0,
+          duration: 0.8,
           ease: "power4.out",
           stagger: {
             each: isLead ? 0.022 : 0.016,
@@ -261,21 +239,16 @@ export function initProjectsMotion({ container, isDesktop, splits }: MotionConte
       );
     }
 
-    // Beat 4: Masked description lines
+    // Beat 4: Description reveal (reflow-safe without frozen line masks)
     if (descEl) {
-      const descSplit = SplitText.create(descEl, {
-        type: "lines",
-        mask: "lines",
-      });
-      splits.push(descSplit);
-
-      cardTl.from(
-        descSplit.lines,
+      cardTl.fromTo(
+        descEl,
+        { y: 20, autoAlpha: 0 },
         {
-          yPercent: 120,
+          y: 0,
+          autoAlpha: 1,
           duration: 0.72,
           ease: "power3.out",
-          stagger: 0.06,
         },
         0.3,
       );
