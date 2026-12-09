@@ -1,5 +1,9 @@
 import { useRef } from 'react';
-import { SERVICES_CONTENT, STUDIO } from '../data/canvasContent';
+import {
+	SERVICES_CONTENT,
+	STUDIO,
+	type ServiceContentItem,
+} from '../data/canvasContent';
 import {
 	gsap,
 	registerGsapPlugins,
@@ -9,6 +13,57 @@ import {
 } from '../lib/gsap';
 
 registerGsapPlugins();
+
+function ArtworkAttribution({
+	item,
+	dark = false,
+	align = 'left',
+}: {
+	item: ServiceContentItem;
+	dark?: boolean;
+	align?: 'left' | 'center' | 'right';
+}) {
+	const alignClass =
+		align === 'center'
+			? 'text-center'
+			: align === 'right'
+				? 'md:text-right'
+				: 'text-left';
+
+	return (
+		<figcaption
+			className={`panel-photo-caption mt-2.5 text-[11px] sm:text-xs leading-snug ${alignClass} ${
+				dark ? 'text-[#A3A3A3]' : 'text-ink-quiet'
+			}`}
+		>
+			<a
+				href={item.sourceUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				className={`font-serif italic text-[0.84rem] sm:text-[0.88rem] underline-offset-2 hover:underline ${
+					dark ? 'text-[#E5E5E5]' : 'text-ink-body'
+				}`}
+			>
+				{item.artworkTitle}
+			</a>{' '}
+			<span>
+				({item.artworkYear}), {item.artworkCredit},{' '}
+			</span>
+			{item.licenseUrl ? (
+				<a
+					href={item.licenseUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="underline decoration-current/40 underline-offset-2 hover:decoration-current"
+				>
+					{item.licenseLabel}
+				</a>
+			) : (
+				<span>{item.licenseLabel}</span>
+			)}
+		</figcaption>
+	);
+}
 
 export default function FountCanvas() {
 	const containerRef = useRef<HTMLElement | null>(null);
@@ -388,6 +443,9 @@ export default function FountCanvas() {
 							const photoImg = panelEl.querySelector(
 								'.panel-photo-img'
 							) as HTMLElement | null;
+							const photoCaption = panelEl.querySelector(
+								'.panel-photo-caption'
+							) as HTMLElement | null;
 
 							if (photoFrame && photoImg) {
 								tl.fromTo(
@@ -410,6 +468,20 @@ export default function FountCanvas() {
 									},
 									0.05
 								);
+
+								if (photoCaption) {
+									tl.fromTo(
+										photoCaption,
+										{ y: 12, autoAlpha: 0 },
+										{
+											y: 0,
+											autoAlpha: 1,
+											duration: 0.7,
+											ease: 'power3.out',
+										},
+										0.35
+									);
+								}
 							}
 
 							const bodyEl = panelEl.querySelector(
@@ -756,17 +828,18 @@ export default function FountCanvas() {
 								</p>
 							</div>
 
-							<div className="md:col-span-5">
-								<div className="panel-photo-frame w-full aspect-[16/10] overflow-hidden bg-[#F3F3F3]">
+							<figure className="md:col-span-5 m-0">
+								<div className="panel-photo-frame frame-arch w-full aspect-[4/3] overflow-hidden bg-[#F3F3F3]">
 									<img
 										src={SERVICES_CONTENT.web.image}
 										alt={SERVICES_CONTENT.web.imageAlt}
 										loading="eager"
 										decoding="async"
-										className="panel-photo-img w-full h-full object-cover will-change-transform"
+										className="panel-photo-img classical-img w-full h-full object-cover object-[50%_26%] will-change-transform"
 									/>
 								</div>
-							</div>
+								<ArtworkAttribution item={SERVICES_CONTENT.web} />
+							</figure>
 						</div>
 					</section>
 
@@ -785,15 +858,21 @@ export default function FountCanvas() {
 							</div>
 
 							<div className="md:col-span-5 flex flex-col gap-6">
-								<div className="panel-photo-frame w-full md:w-[82%] md:ml-auto aspect-[4/3] overflow-hidden bg-[#F3F3F3]">
-									<img
-										src={SERVICES_CONTENT.android.image}
-										alt={SERVICES_CONTENT.android.imageAlt}
-										loading="eager"
-										decoding="async"
-										className="panel-photo-img w-full h-full object-cover will-change-transform"
+								<figure className="w-full md:w-[82%] md:ml-auto m-0">
+									<div className="panel-photo-frame frame-stele w-full aspect-[4/3] overflow-hidden bg-[#F3F3F3]">
+										<img
+											src={SERVICES_CONTENT.android.image}
+											alt={SERVICES_CONTENT.android.imageAlt}
+											loading="eager"
+											decoding="async"
+											className="panel-photo-img classical-img w-full h-full object-cover object-[50%_18%] will-change-transform"
+										/>
+									</div>
+									<ArtworkAttribution
+										item={SERVICES_CONTENT.android}
+										align="right"
 									/>
-								</div>
+								</figure>
 
 								<p className="panel-body max-w-md md:ml-auto font-grotesk font-normal text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.65] text-ink-body">
 									Native Kotlin mobile applications designed for{' '}
@@ -819,15 +898,21 @@ export default function FountCanvas() {
 								</span>
 							</h2>
 
-							<div className="panel-photo-frame mt-6 sm:mt-8 w-full max-w-2xl aspect-[21/9] overflow-hidden bg-[#F3F3F3]">
-								<img
-									src={SERVICES_CONTENT.hosting.image}
-									alt={SERVICES_CONTENT.hosting.imageAlt}
-									loading="eager"
-									decoding="async"
-									className="panel-photo-img w-full h-full object-cover will-change-transform"
+							<figure className="mt-6 sm:mt-8 w-full max-w-2xl m-0">
+								<div className="panel-photo-frame frame-frieze w-full aspect-[21/9] overflow-hidden bg-[#F3F3F3]">
+									<img
+										src={SERVICES_CONTENT.hosting.image}
+										alt={SERVICES_CONTENT.hosting.imageAlt}
+										loading="eager"
+										decoding="async"
+										className="panel-photo-img classical-img w-full h-full object-cover object-[50%_34%] will-change-transform"
+									/>
+								</div>
+								<ArtworkAttribution
+									item={SERVICES_CONTENT.hosting}
+									align="center"
 								/>
-							</div>
+							</figure>
 
 							<p className="panel-body mx-auto mt-6 sm:mt-8 max-w-xl font-grotesk font-normal text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.65] text-ink-body">
 								Dedicated cloud and bare-metal servers monitored{' '}
@@ -863,17 +948,22 @@ export default function FountCanvas() {
 								</p>
 							</div>
 
-							<div className="md:col-span-5">
-								<div className="panel-photo-frame w-full aspect-[16/10] overflow-hidden bg-[#141414]">
+							<figure className="md:col-span-5 flex flex-col items-center m-0">
+								<div className="panel-photo-frame frame-oculus w-full max-w-[340px] sm:max-w-[380px] aspect-square overflow-hidden bg-[#141414]">
 									<img
 										src={SERVICES_CONTENT.pentest.image}
 										alt={SERVICES_CONTENT.pentest.imageAlt}
 										loading="eager"
 										decoding="async"
-										className="panel-photo-img w-full h-full object-cover will-change-transform"
+										className="panel-photo-img classical-img-dark w-full h-full object-cover object-[50%_30%] will-change-transform"
 									/>
 								</div>
-							</div>
+								<ArtworkAttribution
+									item={SERVICES_CONTENT.pentest}
+									dark
+									align="center"
+								/>
+							</figure>
 						</div>
 					</section>
 
@@ -891,17 +981,18 @@ export default function FountCanvas() {
 							</h2>
 
 							<div className="my-6 sm:my-8 grid grid-cols-1 md:grid-cols-12 items-center gap-6 md:gap-10">
-								<div className="md:col-span-5">
-									<div className="panel-photo-frame w-full aspect-[16/9] overflow-hidden bg-[#F3F3F3]">
+								<figure className="md:col-span-5 m-0">
+									<div className="panel-photo-frame frame-plate w-full aspect-[16/9] overflow-hidden bg-[#F3F3F3]">
 										<img
 											src={SERVICES_CONTENT.iot.image}
 											alt={SERVICES_CONTENT.iot.imageAlt}
 											loading="eager"
 											decoding="async"
-											className="panel-photo-img w-full h-full object-cover will-change-transform"
+											className="panel-photo-img classical-img w-full h-full object-cover object-[50%_48%] will-change-transform"
 										/>
 									</div>
-								</div>
+									<ArtworkAttribution item={SERVICES_CONTENT.iot} />
+								</figure>
 
 								<div className="md:col-span-7">
 									<p className="panel-body max-w-xl font-grotesk font-normal text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.65] text-ink-body">

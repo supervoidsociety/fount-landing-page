@@ -89,3 +89,51 @@
 	background-image: linear-gradient(90deg, #a259ff, #a259ff);
 	color: #ffffff;
 }
+
+/* Classical / Ancient Greek architectural image frames */
+.frame-arch {
+	border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+	border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.frame-stele {
+	clip-path: polygon(
+		1.35rem 0,
+		calc(100% - 1.35rem) 0,
+		100% 1.35rem,
+		100% calc(100% - 1.35rem),
+		calc(100% - 1.35rem) 100%,
+		1.35rem 100%,
+		0 calc(100% - 1.35rem),
+		0 1.35rem
+	);
+}
+
+.frame-frieze {
+	border-radius: 9999px;
+	border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.frame-oculus {
+	border-radius: 9999px;
+	border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.frame-plate {
+	clip-path: polygon(
+		0 0,
+		calc(100% - 1.75rem) 0,
+		100% 1.75rem,
+		100% 100%,
+		1.75rem 100%,
+		0 calc(100% - 1.75rem)
+	);
+}
+
+.classical-img {
+	filter: grayscale(100%) contrast(1.08);
+}
+
+.classical-img-dark {
+	filter: grayscale(100%) contrast(1.16) brightness(0.95);
+}
