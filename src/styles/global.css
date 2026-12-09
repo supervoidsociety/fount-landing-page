@@ -1,139 +1,160 @@
 @import "tailwindcss";
 
 @theme {
-	--color-canvas: #ffffff;
-	--color-ink: #000000;
-	--color-ink-body: #262626;
-	--color-ink-quiet: #666666;
+  --color-canvas: #ffffff;
+  --color-ink: #000000;
+  --color-ink-body: #262626;
+  --color-ink-quiet: #666666;
 
-	--color-figma-blue: #0d99ff;
-	--color-figma-green: #0acf83;
-	--color-figma-yellow: #ffcd29;
-	--color-figma-coral: #f24e1e;
-	--color-figma-purple: #a259ff;
+  --color-figma-blue: #0d99ff;
+  --color-figma-green: #0acf83;
+  --color-figma-yellow: #ffcd29;
+  --color-figma-coral: #f24e1e;
+  --color-figma-purple: #a259ff;
 
-	--font-grotesk: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-	--font-condensed: "Big Shoulders Display", Impact, ui-sans-serif, sans-serif;
-	--font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-	--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-grotesk: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-condensed: "Big Shoulders Display", Impact, ui-sans-serif, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
-	html {
-		background-color: #ffffff;
-		color: #000000;
-		overflow-x: clip;
-	}
+  html {
+    background-color: #ffffff;
+    color: #000000;
+    overflow-x: clip;
+  }
 
-	body {
-		margin: 0;
-		width: 100%;
-		min-height: 100vh;
-		background-color: #ffffff;
-		color: #000000;
-		font-family: var(--font-grotesk);
-		overflow-x: clip;
-	}
+  body {
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #ffffff;
+    color: #000000;
+    font-family: var(--font-grotesk);
+    overflow-x: clip;
+  }
 }
 
 .split-kinetic {
-	font-kerning: none;
-	text-rendering: optimizeSpeed;
+  font-kerning: none;
+  text-rendering: optimizeSpeed;
 }
 
 .perspective-stage {
-	perspective: 1400px;
+  perspective: 1400px;
 }
 
 .whatsapp-link {
-	text-decoration: none;
-	color: #000000;
+  text-decoration: none;
+  color: #000000;
 }
 
 .whatsapp-link:focus-visible {
-	outline: 2px solid #000000;
-	outline-offset: 8px;
+  outline: 2px solid #000000;
+  outline-offset: 8px;
 }
 
 .figma-hl {
-	display: inline;
-	padding: 0.04em 0.24em;
-	background-repeat: no-repeat;
-	background-position: 0% 50%;
-	background-size: 100% 100%;
-	box-decoration-break: clone;
-	-webkit-box-decoration-break: clone;
+  display: inline;
+  padding: 0.04em 0.24em;
+  background-repeat: no-repeat;
+  background-position: 0% 50%;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .figma-hl-blue {
-	background-image: linear-gradient(90deg, #0d99ff, #0d99ff);
-	color: #ffffff;
+  background-image: linear-gradient(90deg, #0d99ff, #0d99ff);
+  color: #ffffff;
 }
 
 .figma-hl-green {
-	background-image: linear-gradient(90deg, #0acf83, #0acf83);
-	color: #000000;
+  background-image: linear-gradient(90deg, #0acf83, #0acf83);
+  color: #000000;
 }
 
 .figma-hl-yellow {
-	background-image: linear-gradient(90deg, #ffcd29, #ffcd29);
-	color: #000000;
+  background-image: linear-gradient(90deg, #ffcd29, #ffcd29);
+  color: #000000;
 }
 
 .figma-hl-coral {
-	background-image: linear-gradient(90deg, #f24e1e, #f24e1e);
-	color: #ffffff;
+  background-image: linear-gradient(90deg, #f24e1e, #f24e1e);
+  color: #ffffff;
 }
 
 .figma-hl-purple {
-	background-image: linear-gradient(90deg, #a259ff, #a259ff);
-	color: #ffffff;
+  background-image: linear-gradient(90deg, #a259ff, #a259ff);
+  color: #ffffff;
 }
 
 /* Classical / Ancient Greek architectural image frames */
 .frame-arch {
-	border-radius: 50% 50% 0 0 / 34% 34% 0 0;
-	border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+  border: 1px solid rgba(0, 0, 0, 0.14);
 }
 
 .frame-stele {
-	clip-path: polygon(
-		1.35rem 0,
-		calc(100% - 1.35rem) 0,
-		100% 1.35rem,
-		100% calc(100% - 1.35rem),
-		calc(100% - 1.35rem) 100%,
-		1.35rem 100%,
-		0 calc(100% - 1.35rem),
-		0 1.35rem
-	);
+  clip-path: polygon(1.35rem 0, calc(100% - 1.35rem) 0, 100% 1.35rem, 100% calc(100% - 1.35rem), calc(100% - 1.35rem) 100%, 1.35rem 100%, 0 calc(100% - 1.35rem), 0 1.35rem);
 }
 
 .frame-frieze {
-	border-radius: 9999px;
-	border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
 }
 
 .frame-oculus {
-	border-radius: 9999px;
-	border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .frame-plate {
-	clip-path: polygon(
-		0 0,
-		calc(100% - 1.75rem) 0,
-		100% 1.75rem,
-		100% 100%,
-		1.75rem 100%,
-		0 calc(100% - 1.75rem)
-	);
+  clip-path: polygon(0 0, calc(100% - 1.75rem) 0, 100% 1.75rem, 100% 100%, 1.75rem 100%, 0 calc(100% - 1.75rem));
+}
+
+.frame-pediment {
+  clip-path: polygon(50% 0%, 100% 11%, 100% 100%, 0% 100%, 0% 11%);
 }
 
 .classical-img {
-	filter: grayscale(100%) contrast(1.08);
+  filter: grayscale(100%) contrast(1.08);
 }
 
 .classical-img-dark {
-	filter: grayscale(100%) contrast(1.16) brightness(0.95);
+  filter: grayscale(100%) contrast(1.16) brightness(0.95);
+}
+
+.founder-tilt-stage {
+  perspective: 1100px;
+}
+
+.founder-card-tilt {
+  transform-style: preserve-3d;
+}
+
+.founder-stele-ring {
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.22));
+}
+
+.founder-github-link {
+  text-decoration: none;
+}
+
+.founder-github-link:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 6px;
+}
+
+.faq-trigger:focus-visible,
+.faq-link:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 4px;
+}
+
+.project-row-btn:focus-visible,
+.project-action-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
 }
